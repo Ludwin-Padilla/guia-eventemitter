@@ -1,0 +1,40 @@
+<h2>Formulario con Validación Personalizada</h2>
+
+<form [formGroup]="miFormulario" (ngSubmit)="enviar()">
+
+  <!-- NOMBRE -->
+  <label>Nombre:</label>
+  <input type="text" formControlName="nombre">
+
+  <div *ngIf="miFormulario.get('nombre')?.touched">
+
+    <small *ngIf="miFormulario.get('nombre')?.hasError('required')">
+      El nombre es obligatorio
+    </small>
+
+    <small *ngIf="miFormulario.get('nombre')?.hasError('minimoCaracteres')">
+      El nombre debe tener al menos 5 caracteres
+    </small>
+
+  </div>
+
+  <br><br>
+
+  <!-- CORREO -->
+  <label>Correo:</label>
+  <input type="text" formControlName="correo">
+
+  <div *ngIf="miFormulario.get('correo')?.touched">
+    <small *ngIf="miFormulario.get('correo')?.hasError('required')">
+      El correo es obligatorio
+    </small>
+  </div>
+
+  <br><br>
+
+  <!-- BOTÓN SOLO SI ES VÁLIDO -->
+  <button type="submit" *ngIf="miFormulario.valid">
+    Aceptar
+  </button>
+
+</form>

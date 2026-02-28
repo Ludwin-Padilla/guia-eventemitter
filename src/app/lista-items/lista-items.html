@@ -1,0 +1,15 @@
+<h2>Votación con NgRx</h2>
+
+<button (click)="reset()">Reset Votos</button>
+
+<ul>
+  <li *ngFor="let item of items$ | async">
+    <strong>{{ item.nombre }}</strong>
+    <br>
+    Votos: {{ item.votos }}
+    <br>
+    <button (click)="votoPositivo(item.id)">👍</button>
+    <button (click)="votoNegativo(item.id)">👎</button>
+    <hr>
+  </li>
+</ul>

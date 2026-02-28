@@ -1,0 +1,60 @@
+<h1>Práctica de Directivas Angular</h1>
+
+<hr>
+
+<!-- 1) ngFor -->
+<h2>1) ngFor</h2>
+<ul>
+  <li *ngFor="let nombre of nombres; let i = index">
+    {{ i }} - {{ nombre }}
+  </li>
+</ul>
+
+<hr>
+
+<!-- 2) ngIf -->
+<h2>2) ngIf</h2>
+<p *ngIf="mostrarMensaje">
+  ✅ Este mensaje se muestra porque mostrarMensaje = true
+</p>
+
+<hr>
+
+<!-- 3) index en ngFor -->
+<h2>3) index en ngFor</h2>
+<div *ngFor="let nombre of nombres; let i = index">
+  Posición {{ i }} → {{ nombre }}
+</div>
+
+<hr>
+
+<!-- 4) ngNonBindable -->
+<h2>4) ngNonBindable</h2>
+<p ngNonBindable>
+  Esto no se interpreta por Angular: {{ nombre }} {{ 1 + 1 }}
+</p>
+
+<hr>
+
+<!-- 5) ngSwitch -->
+<h2>5) ngSwitch</h2>
+
+<div [ngSwitch]="estado">
+
+  <p *ngSwitchCase="'cargando'">
+    ⏳ Cargando información...
+  </p>
+
+  <p *ngSwitchCase="'ok'">
+    ✅ Todo salió bien
+  </p>
+
+  <p *ngSwitchCase="'error'">
+    ❌ Ocurrió un error
+  </p>
+
+  <p *ngSwitchDefault>
+    ⚠️ Estado desconocido
+  </p>
+
+</div>

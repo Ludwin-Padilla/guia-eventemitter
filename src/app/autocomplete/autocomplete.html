@@ -1,0 +1,13 @@
+<h2>Autocomplete con RxJS</h2>
+
+<input
+  type="text"
+  #inputBusqueda
+  placeholder="Escribe al menos 4 letras..."
+/>
+
+<ul *ngIf="sugerencias.length > 0">
+  <li *ngFor="let item of sugerencias">
+    {{ item }}
+  </li>
+</ul>
